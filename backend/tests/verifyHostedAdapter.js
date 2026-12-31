@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import {emailDeliveryConfigured,sendAccountEmail} from '../services/emailService.js';
-import handler from '../../api/[...path].js';
+import handler,{normalizeApiUrl} from '../../api/index.js';
+assert.equal(normalizeApiUrl('/api/index?__sp_route=auth/me&test=1'),'/api/auth/me?test=1');
+assert.equal(normalizeApiUrl('/api/auth/me?__sp_route=auth/login'),'/api/auth/me');
+assert.equal(normalizeApiUrl('/api/index?__sp_route=https://example.test'),'/api/index');
 const server=http.createServer(handler);
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 try {
