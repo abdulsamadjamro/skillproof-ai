@@ -1,0 +1,3 @@
+PASS actual browser: learning path settings, academy enrollment, incorrect and correct answers, course completion, study schedule/task/session, project submission, admin review and pending Passport evidence
+PASS actual browser: private resource save, tutor unavailable state, explicit community alias and opt-in, group posting, mentoring request and participant acceptance
+PASS mobile demo layout, course practice, all four learning role routes, zero API traffic and no uncaught JS exceptions

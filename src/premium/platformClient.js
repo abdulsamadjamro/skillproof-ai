@@ -1,0 +1,13 @@
+import {defaultPreferences} from '../../shared/platformCatalog.js';
+const key=id=>'skillproof:platform-prefs:v1:'+id;
+export function loadPlatformPrefs(id){try{return {...defaultPreferences(),...JSON.parse(localStorage.getItem(key(id))||'{}')}}catch{return defaultPreferences()}}
+export function savePlatformPrefs(id,p){try{localStorage.setItem(key(id),JSON.stringify(p))}catch{}window.dispatchEvent(new CustomEvent('skillproof-platform-preferences',{detail:{id,preferences:p}}))}
+let installPrompt=null;
+if(typeof window!=='undefined'){window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;window.dispatchEvent(new Event('skillproof-install-ready'))});window.addEventListener('appinstalled',()=>{installPrompt=null;window.dispatchEvent(new Event('skillproof-install-ready'))})}
+export const canInstall=()=>!!installPrompt;
+export async function installShell(){if(!installPrompt)return false;const p=installPrompt;installPrompt=null;await p.prompt();return (await p.userChoice).outcome==='accepted'}
+export async function enableOffline(){if(!('serviceWorker' in navigator))throw Error('Service workers require a supported secure browser or localhost.');const url=new URL('./sw.js',window.location.href);const registration=await navigator.serviceWorker.register(url,{scope:'./'});return registration}
+export async function disableOffline(){if(!('serviceWorker' in navigator))return;const url=new URL('./sw.js',window.location.href).href;for(const r of await navigator.serviceWorker.getRegistrations())if(r.active?.scriptURL===url||r.installing?.scriptURL===url||r.waiting?.scriptURL===url)await r.unregister();try{for(const name of await caches.keys())if(name.startsWith('skillproof-static-'))await caches.delete(name)}catch{}}
+export function downloadText(filename,text,type='text/plain'){const blob=new Blob([text],{type});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+export const money=(minor,currency,lang='en')=>new Intl.NumberFormat(lang==='ur'?'ur-PK':'en-PK',{style:'currency',currency,maximumFractionDigits:2}).format(Number(minor||0)/100);
+export const printReceipt=(r)=>{const w=window.open('','_blank');if(!w)return false;w.document.title=r.title;const h=w.document.createElement('h1'),p=w.document.createElement('pre');h.textContent=r.title;p.textContent=Object.entries(r).filter(([k])=>k!=='title').map(([k,v])=>k+': '+v).join('\n');p.style.whiteSpace='pre-wrap';w.document.body.append(h,p);w.print();return true};

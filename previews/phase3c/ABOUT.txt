@@ -1,0 +1,1 @@
+Screenshots from the actual browser QA run. All users, organizations, listings and applications are synthetic test fixtures. These are not evidence of real placements.

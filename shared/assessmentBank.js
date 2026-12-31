@@ -1,0 +1,80 @@
+// Authored starter PRACTICE bank, not an accredited or independently reviewed exam.
+export const levels=['beginner','intermediate','advanced','expert','master'];
+export const categories=[
+ {id:'programming',name:'Programming & AI',description:'Python logic, debugging, algorithms and safe AI use.',skill:'Programming & AI',icon:'code'},
+ {id:'data',name:'Data & digital literacy',description:'Data analysis, spreadsheets and digital security.',skill:'Data & digital literacy',icon:'chart'},
+ {id:'business',name:'Business & management',description:'Planning, decision making and customer value.',skill:'Business & management',icon:'briefcase'},
+ {id:'communication',name:'Communication',description:'Clear writing, active listening and professional communication.',skill:'Communication',icon:'message'},
+ {id:'design',name:'Creative & design thinking',description:'Visual hierarchy, accessibility and user experience.',skill:'Creative & design thinking',icon:'palette'},
+ {id:'career',name:'Career & professional skills',description:'Workplace judgment, project planning and career readiness.',skill:'Career & professional skills',icon:'career'},
+];
+export const rubric=[{label:'Accuracy',max:40},{label:'Reasoning',max:35},{label:'Clarity',max:25}];
+const bank={
+ programming:[
+ ['beginner','mcq','Which Python collection allows a value to be looked up by a unique key?',['List','Dictionary','Tuple','String'],1,'A dictionary stores key–value pairs.'],
+ ['beginner','mcq','What is the result of len([4, 7, 9])?',['2','3','4','20'],1,'len returns the number of elements.'],
+ ['beginner','mcq','Which construct repeats a block for each item in a list?',['if','return','for','import'],2,'A for loop iterates through items.'],
+ ['intermediate','mcq','A function should return a new sorted list without mutating input. Which Python operation is appropriate?',['items.sort()','sorted(items)','items.reverse()','items.append(0)'],1,'sorted creates a new list.'],
+ ['intermediate','mcq','What is a useful first step when an API returns an unexpected result?',['Delete all code','Verify inputs, status and documented behavior','Assume the server is broken','Ignore the error'],1,'Reproduce and inspect the request and response.'],
+ ['intermediate','code','Write a Python function that returns the number of nonempty, trimmed strings in a list. Explain how you would test it.',[],-1,'Expected: iterate, trim, check nonempty, count; test empty list and whitespace.'],
+ ['advanced','mcq','Which approach avoids blindly trusting instructions in user-provided AI input?',['Treat all messages as trusted instructions','Validate outputs and separate trusted instructions from untrusted data','Disable all validation','Keep credentials in the prompt'],1,'Treat user data as untrusted and validate outputs.'],
+ ['advanced','mcq','Why use a database unique index for a unique account email?',['It makes the UI larger','It guarantees uniqueness across concurrent writes','It replaces passwords','It removes database writes'],1,'A unique index enforces uniqueness at the database.'],
+ ['advanced','project','Plan a small API that accepts a list of tasks. Include input validation, storage, error handling, and tests. Do not provide secrets.',[],-1,'Expected: clear endpoints, validation, persistent storage, explicit errors and tests.'],
+ ],
+ data:[
+ ['beginner','mcq','What does a spreadsheet COUNT function typically count?',['Only numeric entries','Every color','Formatting','Words in a paragraph'],0,'COUNT counts numeric cells.'],
+ ['beginner','mcq','Which chart best shows a trend over time?',['Pie chart','Line chart','Random scatter','Single text label'],1,'A line chart shows changes over ordered time.'],
+ ['beginner','mcq','Which practice helps protect an online account?',['Reuse one short password','Share passwords by message','Use unique passwords and MFA','Disable updates'],2,'Unique passwords and MFA reduce account compromise risk.'],
+ ['intermediate','mcq','What does a missing value in a dataset mean?',['Always zero','Unknown or absent; investigate context','Always a duplicate','Always a negative number'],1,'Missing values must be interpreted in context.'],
+ ['intermediate','mcq','What is the median of 2, 4, 9, 12, 90?',['4','9','12','23.4'],1,'The middle of an ordered list of five numbers is 9.'],
+ ['intermediate','scenario','A sales table contains duplicate order IDs and missing amounts. Describe a cleaning plan without discarding potentially valid data.',[],-1,'Expected: inspect duplicates, separate missing values, confirm business rules, record changes.'],
+ ['advanced','mcq','A model performs well on training data but poorly on unseen data. Which concept is most relevant?',['Overfitting','Compression','Encryption','Formatting'],0,'Overfitting is poor generalization from training data.'],
+ ['advanced','mcq','What is essential before sharing an analytics report that contains personal information?',['Remove all chart labels','Check access permission and minimize identifiable data','Share raw data publicly','Use a bigger font'],1,'Data minimization and permissions protect privacy.'],
+ ['advanced','project','Propose a dashboard for a small team tracking customer inquiries. Define three useful metrics, data quality checks, and privacy safeguards.',[],-1,'Expected: measurable metrics, reliable data, clear assumptions, privacy controls.'],
+ ],
+ business:[
+ ['beginner','mcq','What should a project objective describe?',['A clear desired outcome','A random activity','Only a job title','A list of competitors'],0,'A project objective states the intended result.'],
+ ['beginner','mcq','Which is a resource constraint?',['Budget limit','Team name','Logo color','Meeting title'],0,'Budget is a resource constraint.'],
+ ['beginner','mcq','What does customer value refer to?',['Only advertising spend','The benefit a customer receives relative to cost','Number of employees','Company size'],1,'Value concerns perceived benefit relative to cost.'],
+ ['intermediate','mcq','Which is an example of a measurable KPI?',['Be excellent','Improve everything','Resolve 90% of requests within one day','Work harder'],2,'A KPI should be specific and measurable.'],
+ ['intermediate','mcq','What should a manager do when two priorities compete for the same resource?',['Ignore both','Clarify impact, constraints and tradeoffs','Assign unlimited work','Choose without evidence'],1,'Prioritize by impact and feasibility.'],
+ ['intermediate','scenario','A team misses a deadline because requirements changed twice. Propose a response that addresses communication, scope and accountability.',[],-1,'Expected: clarify scope, identify causes, reset plan, communicate owners and milestones.'],
+ ['advanced','mcq','When testing a new service, what best reduces uncertainty before a large investment?',['Launch everywhere without testing','Run a small pilot with success criteria','Set no goals','Copy unknown assumptions'],1,'A measured pilot tests assumptions.'],
+ ['advanced','mcq','What is a sound way to evaluate a business decision?',['Only inspect revenue','Compare costs, value, risk and alternatives','Ask one person only','Ignore constraints'],1,'Evaluate alternatives and tradeoffs.'],
+ ['advanced','project','Develop a one-page launch plan for a fictional student service. Include target users, value proposition, cost assumptions and evaluation metrics.',[],-1,'Expected: specific user need, value, assumptions, risks and measurable metrics.'],
+ ],
+ communication:[
+ ['beginner','mcq','Which is an example of active listening?',['Interrupting','Paraphrasing to confirm understanding','Ignoring questions','Changing the topic'],1,'Paraphrasing checks understanding.'],
+ ['beginner','mcq','What makes an email subject useful?',['A clear summary of the purpose','Unrelated emojis only','No subject','An entire paragraph'],0,'A short specific subject establishes purpose.'],
+ ['beginner','mcq','What should a professional request include?',['An insult','An unclear demand','A clear action and relevant context','No contact information'],2,'A clear action and context help the recipient.'],
+ ['intermediate','mcq','How can you reduce ambiguity in a team decision?',['Record the decision, owner and deadline','Assume everyone remembers','Remove deadlines','Avoid writing'],0,'Documenting decisions reduces ambiguity.'],
+ ['intermediate','mcq','Which response is most constructive to criticism?',['Attack the person','Ask clarifying questions and assess feedback','Ignore all criticism','Promise impossible results'],1,'Clarify and evaluate the feedback.'],
+ ['intermediate','short','Rewrite this vague request professionally: “Send me that thing ASAP.” Invent a neutral document name and reasonable deadline.',[],-1,'Expected: specific document, time, polite request, minimal ambiguity.'],
+ ['advanced','mcq','For a complex technical issue presented to nontechnical stakeholders, what is best?',['More jargon','Explain impact, key evidence and next steps','Hide uncertainty','Give source code only'],1,'Audience-appropriate language communicates meaning.'],
+ ['advanced','mcq','When facilitating conflict, what should you identify first?',['Who to blame','The interests, facts and constraints of each side','Who is louder','Which side has more friends'],1,'Understand perspectives and underlying interests.'],
+ ['advanced','scenario','Two teammates disagree about a deliverable. Draft a short facilitation plan including listening, shared goals, and agreement follow-up.',[],-1,'Expected: balanced discussion, shared objective, actionable agreement.'],
+ ],
+ design:[
+ ['beginner','mcq','What does visual hierarchy help users do?',['Prioritize and understand information','Hide all labels','Increase file size','Remove all spacing'],0,'Hierarchy guides attention.'],
+ ['beginner','mcq','Which improves readability?',['Low contrast text','Consistent font sizes and adequate contrast','All text tiny','Random line spacing'],1,'Contrast and consistent typography improve readability.'],
+ ['beginner','mcq','A wireframe primarily represents which aspect?',['Screen layout and structure','Final sound effects','Server passwords','Tax records'],0,'Wireframes establish structure.'],
+ ['intermediate','mcq','Which design behavior helps keyboard-only users?',['Hide focus indicators','Make interactive elements focusable and show focus','Require hover','Disable keyboard events'],1,'Keyboard focus is important for accessibility.'],
+ ['intermediate','mcq','What is a useful usability test?',['Ask whether users are creative','Observe real users completing a representative task','Show only the logo','Count font families'],1,'Task-based observation reveals usability issues.'],
+ ['intermediate','scenario','A mobile checkout form has inconsistent field labels and unclear errors. Describe three design improvements.',[],-1,'Expected: clear labels, inline error guidance, accessible layout and input behavior.'],
+ ['advanced','mcq','What is a good way to decide between two navigation structures?',['Choose the darker one','Test task completion and comprehension','Use random selection','Ignore user goals'],1,'Evaluate task performance against user needs.'],
+ ['advanced','mcq','Which approach respects a user who prefers reduced motion?',['Force decorative looping animations','Respect reduced-motion preferences','Remove all functional controls','Make animations faster'],1,'Respect user motion preferences.'],
+ ['advanced','project','Design a text-only specification for a student dashboard. Include information hierarchy, navigation, accessibility, and mobile behavior.',[],-1,'Expected: usable layout, prioritization, accessibility, responsive interaction.'],
+ ],
+ career:[
+ ['beginner','mcq','Which resume information is most useful for a relevant project?',['A vague claim','Your contribution and concrete outcomes','Someone else’s work','A password'],1,'Specific contributions show evidence.'],
+ ['beginner','mcq','What is a good approach when applying for an internship?',['Read requirements and tailor relevant evidence','Send unrelated spam','Invent experience','Ignore instructions'],0,'Tailoring demonstrates relevance.'],
+ ['beginner','mcq','What is a useful way to plan work?',['Avoid goals','Break tasks into small milestones','Wait until the deadline','Skip prioritization'],1,'Milestones make progress manageable.'],
+ ['intermediate','mcq','Which is a strong interview response structure?',['Situation, task, action, result','Random facts','Unrelated jokes','One-word answers only'],0,'STAR structures a relevant example.'],
+ ['intermediate','mcq','What should you do if a task exceeds your current skills?',['Hide all problems','Communicate early and ask for guidance or learning resources','Pretend it is complete','Blame someone else'],1,'Early communication and learning support quality work.'],
+ ['intermediate','scenario','You are assigned a project with an unclear deadline. Write a professional message confirming the expected deliverable, timing and next step.',[],-1,'Expected: concise clarification, concrete questions, proposed follow-up.'],
+ ['advanced','mcq','Which is a stronger skill credential?',['A claim without support','Relevant work evidence with transparent review criteria','A random badge','A generated claim'],1,'Evidence and review strengthen credibility.'],
+ ['advanced','mcq','When a project contains confidential client information, what is appropriate for your portfolio?',['Publish everything','Seek permission and anonymize or create a safe sample','Share customer records','Remove only the filename'],1,'Permission and safe anonymization protect confidentiality.'],
+ ['advanced','project','Create a two-week professional development plan for a target role, including skill gaps, practical evidence, milestones and success measures.',[],-1,'Expected: realistic specific goals, purposeful tasks, evidence and measurable milestones.'],
+ ]
+};
+export const starterQuestions=Object.entries(bank).flatMap(([category,rows])=>rows.map(([difficulty,format,prompt,options,correctIndex,explanation],i)=>({id:'starter-'+category+'-'+(i+1),category,difficulty,format,prompt,options,correctIndex,explanation,rubric:format==='mcq'?[]:rubric,source:'starter'})));

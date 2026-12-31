@@ -1,0 +1,13 @@
+GET /api/auth/me 401 6.147 ms - 74
+GET /api/auth/me 200 17.544 ms - 540
+GET /api/admin/overview 403 1.959 ms - 95
+GET /api/university/dashboard 403 1.221 ms - 95
+PASS: guest blocked, authenticated identity restored, wrong-role access rejected
+POST /api/ai/mentor/chat 503 1.884 ms - 114
+PASS: real AI refuses simulated fallback when no provider is configured
+POST /api/subscriptions/select-plan 200 12.513 ms - 964
+POST /api/subscriptions/select-plan 403 1.632 ms - 77
+POST /api/payments/checkout 503 0.926 ms - 87
+POST /api/payments/webhook/safepay 401 0.970 ms - 54
+GET /api/payments/status 200 0.751 ms - 320
+PASS: no paid activation before confirmation; wrong-role billing blocked; checkout/settlement disabled

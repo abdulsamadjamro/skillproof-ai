@@ -1,0 +1,12 @@
+(node:10) [MONGOOSE] Warning: `collection` is a reserved schema pathname and may break some functionality. You are allowed to use it, but use at your own risk. To disable this warning pass `suppressReservedKeysWarning` as a schema option.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: Verified-account and organization gates, private default, opt-in directory and redacted profiles
+PASS: Mutual consent, direct/group membership, read receipts, typing, reply/edit/delete and attachment isolation
+PASS: Persistent notifications, owner-scoped controls, mute/DND, private feed and explicit network visibility
+PASS: Project team invitation and request consent, member scope, owner/assignee task permissions, resources, milestones and calendar integration
+PASS: Private/listed events, authorized RSVP and link/notes sharing, recurrence, conflicts, attendance, feedback and deduplicated learning reminders
+PASS: Portfolio templates and explicit public consent, live evidence-only skills, separate learning records, visitor counts and revocation/rotation
+PASS: Ticket isolation, secure support attachment, human review/appeal, report-only message excerpts, restrictions/blocking and bounded private export
+PASS: AI selected-text consent, no automatic sending, validated reply and credit debit/refund
+PASS: Actual login issues tracked sessions, individual revocation, revoke-all invalidates old JWTs
+ALL PHASE 3E CONNECT CHECKS PASSED (162 HTTP requests, disposable MongoDB, mock AI provider)

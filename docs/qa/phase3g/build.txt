@@ -1,0 +1,22 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> skillproof-ai@2.0.0-alpha.9 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 2494 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                    1.48 kB │ gzip:   0.64 kB
+dist/demo.html                     1.56 kB │ gzip:   0.66 kB
+dist/assets/demo-C1xAjnDy.css     10.01 kB │ gzip:   1.39 kB
+dist/assets/career-C24nv7vt.css  182.64 kB │ gzip:  35.40 kB
+dist/assets/icons-B859o-iF.js     50.31 kB │ gzip:   9.56 kB
+dist/assets/main-CLw2v07r.js      57.82 kB │ gzip:  16.37 kB
+dist/assets/motion-B2H7JeDR.js   115.69 kB │ gzip:  38.40 kB
+dist/assets/react-BrFHePKx.js    165.55 kB │ gzip:  54.14 kB
+dist/assets/demo-Aa-RYMwG.js     256.87 kB │ gzip:  68.07 kB
+dist/assets/career-OjKY9aJq.js   400.90 kB │ gzip: 113.10 kB
+dist/assets/charts-D4sJihOQ.js   435.45 kB │ gzip: 116.20 kB
+✓ built in 5.89s

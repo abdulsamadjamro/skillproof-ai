@@ -1,0 +1,17 @@
+PASS: anonymous admin URL redirects to sign in without issuing privileged requests
+PASS: invalid login remains at real sign-in, without demo fallback
+PASS: successful API sign-in stores session and opens role workspace
+PASS: student identity restored; admin UI and API not entered
+PASS: authenticated admin sees account-specific administration
+PASS: company view and sign-out clear the real session
+PASS: unavailable backend does not silently authenticate or enter demo
+PASS: independent demo state, existing real token untouched, zero backend requests
+PASS: demo mentor renders without backend requests
+PASS: light default, favorites, role-safe search and dark toggle
+PASS: optional real onboarding saves through the existing profile endpoint
+PASS: demo onboarding stays browser-local without API requests
+PASS: student Passport reads verified records from real API and only shows allowed navigation
+PASS: student cannot enter reviewer UI or request the review queue
+PASS: authorized admin sees review queue
+PASS: public share route works without an account or authorization header
+PASS: demo Passport and verification queue remain isolated from real API

@@ -1,0 +1,9 @@
+import React,{useState} from 'react';
+import {createOpsDemo,demoSection,demoAction,demoPermissions} from '../../shared/opsDemo.js';
+import {OpsUI,PrivacyUI,exportFile} from './OpsUI';
+const key='skillproof-ops-demo-alpha8';
+async function digest(data){const bytes=new TextEncoder().encode(JSON.stringify(data));const hash=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function load(){try{return JSON.parse(localStorage.getItem(key))||createOpsDemo()}catch{return createOpsDemo()}}
+function useDemo(){const [s,S]=useState(load),[error,E]=useState(''),[message,M]=useState('');async function act(action,body){try{const r=demoAction(s,action,body);if(action==='backup'){const x=r.state.backups.find(x=>x._id===r.result.id);x.checksum=await digest(x.data)}S(r.state);localStorage.setItem(key,JSON.stringify(r.state));M('Fictional sandbox updated.');E('');return r.result}catch(e){E(e.message);return null}}return {s,act,error,message}}
+export function DemoOps(){const {s,act,error,message}=useDemo(),[section,S]=useState('overview'),[filters,F]=useState({});const access={root:true,permissions:demoPermissions};return <OpsUI demo access={access} d={demoSection(s,section,filters)} section={section} setSection={k=>{S(k);F({})}} filters={filters} setFilters={F} act={act} error={error} message={message} refresh={()=>F({...filters})} readBackup={async id=>{const x=s.backups.find(x=>x._id===id);return x?{...x,valid:x.checksum===await digest(x.data)}:null}} onExport={format=>exportFile('skillproof-fictional-report',demoSection(s,'analytics',filters),format)}/>}
+export function DemoPrivacy(){const {s,act,error,message}=useDemo();return <PrivacyUI rows={s.requests.filter(x=>['privacy','recovery'].includes(x.kind))} {...{act,error,message}}/>}

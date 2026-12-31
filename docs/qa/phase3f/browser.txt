@@ -1,0 +1,4 @@
+PASS actual browser: command center widgets, analytics, user search, reviewed sign-in lock
+PASS actual browser: create role, temporary delegation and limited staff navigation
+PASS actual browser: draft preview/publication, live public content, reviewed module flag and snapshot creation
+PASS actual browser: mobile all 11 admin tabs and privacy route, zero demo API calls, no uncaught JS exceptions

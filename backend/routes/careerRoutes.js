@@ -1,0 +1,14 @@
+import {Router} from 'express';
+import {protect} from '../middleware/auth.js';
+import {authorizeRoles} from '../middleware/roles.js';
+import * as c from '../controllers/careerController.js';
+const r=Router(),student=authorizeRoles('student'),company=authorizeRoles('company'),uni=authorizeRoles('university'),org=authorizeRoles('company','university'),admin=authorizeRoles('admin');
+r.use((req,res,next)=>{res.set('Cache-Control','no-store');next()},protect);
+r.get('/student',student,c.student);r.patch('/profile',student,c.saveProfile);r.patch('/bookmarks/:id',student,c.bookmark);r.post('/goals',student,c.goals);r.post('/ai-plan',student,c.aiPlan);
+r.get('/organization',org,c.orgStatus);r.post('/organization',org,c.submitOrg);
+r.post('/reports',student,c.reportJob);r.get('/trust',admin,c.trust);r.patch('/trust/organization/:id',admin,c.reviewOrg);r.patch('/trust/report/:id',admin,c.reviewReport);
+r.get('/employer',company,c.employer);r.get('/discover',company,c.discover);
+r.post('/applications/:id/interviews',company,c.inviteInterview);r.patch('/applications/:id/interviews/:interview/respond',student,c.interviewResponse);r.patch('/applications/:id/interviews/:interview/feedback',company,c.interviewFeedback);
+r.get('/campus',uni,c.campus);r.post('/cohorts',uni,c.createCohort);r.patch('/cohorts/:id',uni,c.changeCohort);r.post('/cohorts/join',student,c.joinCohort);r.delete('/memberships/:id',student,c.leaveCohort);
+r.post('/assignments',org,c.assignment);r.post('/assignments/:id/submit',student,c.submitAssignment);r.patch('/assignments/:id',org,c.reviewAssignment);
+export default r;

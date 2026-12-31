@@ -1,0 +1,1 @@
+Actual Chromium captures of the Phase 3B assessment interfaces using synthetic local test accounts and a disposable database. Demo mobile views use browser-only fictional data. Test questions and results are invented for verification; they are not formal professional credentials.

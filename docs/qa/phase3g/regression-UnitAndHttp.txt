@@ -1,0 +1,13 @@
+(node:22) [MONGOOSE] Warning: `collection` is a reserved schema pathname and may break some functionality. You are allowed to use it, but use at your own risk. To disable this warning pass `suppressReservedKeysWarning` as a schema option.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: GET /api/health & official contact details
+PASS: GET /api/contact/config & POST /api/contact/inquiries validation (400)
+PASS: GET /api/subscriptions/plans (PKR pricing + payment gateway disabled flag)
+PASS: Protected endpoints enforce 401 when unauthenticated
+PASS: Validation (400) and unknown route (404)
+PASS: Role-based access control (403 for student on admin route)
+PASS: bcrypt, JWT, Mongoose schema validation & safe JSON stripping
+PASS: Payment gateway status (disabled), 503 unconfigured guard & HMAC webhook verification
+PASS: All 5 AI service workflows verified in documented demo_fallback mode
+
+ALL HTTP, SECURITY, RBAC, SCHEMA & AI SERVICE CHECKS PASSED!

@@ -1,0 +1,11 @@
+(node:9) [MONGOOSE] Warning: `collection` is a reserved schema pathname and may break some functionality. You are allowed to use it, but use at your own risk. To disable this warning pass `suppressReservedKeysWarning` as a schema option.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: Root authorization, unauthenticated/unverified denial, date-ranged aggregates, account search/filter, redacted fields
+PASS: Granular delegated access, grant expiry/revocation boundary, no legacy role escalation, billing isolation and permission-gated exports
+PASS: Root-reviewed sign-in lock/unlock, session version revocation, replay-safe approval and bounded credit adjustment
+PASS: Plan proposals, recorded revenue and manual refund workflow; settlement and checkout unchanged
+PASS: CMS draft isolation, root publication, scheduled visibility, rollback and non-public prompt records
+PASS: Reviewed module and AI feature switches actually gate APIs, maintenance writes, stale config rejection and measured health
+PASS: AI selected-text mock-provider call, consent and playground cap; incidents and login/administrative audit records
+PASS: Owner-scoped privacy requests, safe manual closure, checksum verification, configuration-only restore, tamper rejection and grant revocation
+ALL PHASE 3F OPS CHECKS PASSED (115 HTTP requests; disposable MongoDB, local mock AI)

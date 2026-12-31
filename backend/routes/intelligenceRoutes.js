@@ -1,0 +1,12 @@
+import {Router} from 'express';
+import multer from 'multer';
+import {protect} from '../middleware/auth.js';
+import * as c from '../controllers/intelligenceController.js';
+const r=Router(),upload=multer({storage:multer.memoryStorage(),limits:{fileSize:1024*1024,files:1,fields:4}});
+r.use((req,res,next)=>{res.set('Cache-Control','no-store');next()},protect);
+r.get('/workspace',c.workspace);r.post('/preferences',c.preferences);
+r.post('/conversation',c.conversation);r.get('/conversation/:id',c.conversationRead);r.post('/ask',c.ask);r.post('/compare',c.compare);r.post('/memory',c.memory);
+r.post('/extract',(req,res,next)=>upload.single('file')(req,res,e=>e?res.status(400).json({success:false,error:e.code==='LIMIT_FILE_SIZE'?'Document exceeds the 1 MB extraction limit.':'Invalid document upload.'}):next()),c.extractDoc);r.post('/document',c.documentAction);r.get('/document/:id',c.documentRead);r.post('/search',c.search);r.post('/analyze',c.analyze);
+r.post('/agent',c.agent);r.post('/workflow',c.workflow);r.post('/run',c.runAction);r.post('/artifact',c.artifact);r.get('/artifact/:id',c.artifactRead);r.get('/artifact/:id/download',c.artifactDownload);
+r.post('/insights',c.insights);r.post('/policy',c.policyAction);r.get('/export',c.exportOwn);
+export default r;

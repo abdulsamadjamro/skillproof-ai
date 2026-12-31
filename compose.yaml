@@ -1,0 +1,50 @@
+# Isolated local staging only. Provide generated DB credentials in your shell
+# or Compose .env and an authenticated MONGO_URI in backend/.env.
+services:
+  mongo:
+    image: mongo:7
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:?Set a dedicated database user}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:?Set a strong database password}
+    volumes:
+      - skillproof-staging-mongo:/data/db
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' | grep 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.api
+    env_file: backend/.env
+    environment:
+      NODE_ENV: production
+      PORT: "5000"
+      USE_INMEMORY_DB: "false"
+      PAYMENT_GATEWAY_ENABLED: "false"
+      SEED_DEMO_DATA: "false"
+      CLIENT_URL: http://127.0.0.1:8080
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks: [private, web]
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+      args:
+        VITE_API_URL: /api
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [web]
+networks:
+  private:
+    internal: true
+  web:
+volumes:
+  skillproof-staging-mongo:

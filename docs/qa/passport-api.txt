@@ -1,0 +1,7 @@
+PASS: input validation, signature mismatch rejection, normalized verified-skill grouping
+PASS: role restrictions, verified-email gate, private default, no legacy false verification
+PASS: forged status/owner ignored, owner isolation, reviewer-only queue and reason validation
+PASS: authenticated upload/download, file bytes excluded from JSON, attachment access control
+PASS: state transition, duplicate review prevention, approved-only public record and private-field redaction
+PASS: revocation reflected live, link rotation/disable, privacy preference invalidation and irreversible withdrawal
+ALL PHASE 3A PASSPORT CHECKS PASSED (HTTP WITH MONGOOSE DOCUMENT FIXTURES)

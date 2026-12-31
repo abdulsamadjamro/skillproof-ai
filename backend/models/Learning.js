@@ -1,0 +1,12 @@
+import mongoose from 'mongoose';
+import {initialProgress} from '../../shared/learningCatalog.js';
+const {Schema}=mongoose, O=Schema.Types.ObjectId;
+const owner={type:O,ref:'User',required:true,index:true};
+const options={timestamps:true,optimisticConcurrency:true};
+export const LearningProgress=mongoose.model('LearningProgress',new Schema({owner:{...owner,unique:true},data:{type:Schema.Types.Mixed,default:initialProgress}},options));
+export const LearningContent=mongoose.model('LearningContent',new Schema({owner,kind:{type:String,enum:['course','resource'],required:true},status:{type:String,enum:['pending','published','rejected','retired'],default:'pending',index:true},content:{type:Schema.Types.Mixed,required:true},note:{type:String,default:''}},options));
+export const LearningMentor=mongoose.model('LearningMentor',new Schema({owner:{...owner,unique:true},alias:String,skills:[String],bio:String,status:{type:String,enum:['pending','approved','rejected','inactive'],default:'pending',index:true},note:String},options));
+export const LearningSession=mongoose.model('LearningSession',new Schema({student:owner,mentor:owner,topic:String,date:Date,status:{type:String,enum:['requested','accepted','declined','cancelled','completed'],default:'requested'},message:String,feedback:String,rating:{type:Number,min:1,max:5}},options));
+export const LearningPost=mongoose.model('LearningPost',new Schema({owner,group:{type:String,index:true},alias:String,kind:{type:String,enum:['discussion','project'],default:'discussion'},title:String,text:String,parent:{type:O,ref:'LearningPost',default:null},status:{type:String,enum:['visible','removed'],default:'visible',index:true}},options));
+export const LearningReport=mongoose.model('LearningReport',new Schema({owner,post:{type:O,ref:'LearningPost',index:true},targetType:{type:String,enum:['post','content'],default:'post'},contentId:String,reason:String,status:{type:String,enum:['pending','resolved','dismissed'],default:'pending'},note:String},options));
+export const LearningReferral=mongoose.model('LearningReferral',new Schema({owner,student:owner,courseId:String,application:{type:O,ref:'Application'},cohort:{type:O,ref:'CareerCohort'},note:String,organization:String},options));

@@ -1,0 +1,1 @@
+These are screenshots of the actual Phase 3G built frontend under synthetic disposable browser fixtures, not external provider responses. Preview image names indicate the screen. Mobile preview is the isolated fictional demo. More interactive views are provided in the source application.

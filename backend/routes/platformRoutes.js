@@ -1,0 +1,14 @@
+import {Router} from 'express';
+import {protect} from '../middleware/auth.js';
+import {authLimiter} from '../middleware/rateLimit.js';
+import * as c from '../controllers/platformController.js';
+const r=Router();
+r.get('/public-status',c.publicStatus);
+r.get('/developer/status',(req,res,next)=>{res.set('Cache-Control','no-store');next()},c.developerStatus);
+r.post('/webhook',c.webhook);
+r.use((req,res,next)=>{res.set('Cache-Control','no-store');next()},protect);
+r.get('/workspace',c.workspace);r.post('/preferences',c.preferences);r.post('/connector',c.connector);r.post('/credential',authLimiter,c.credential);r.post('/security',authLimiter,c.security);
+r.post('/billing',c.billing);r.get('/invoice/:id',c.invoice);r.post('/tenant',c.tenant);r.get('/tenant/:id',c.tenantRead);r.get('/announcements',c.announcementInbox);
+r.post('/notification',c.notification);r.post('/draft',c.draft);r.post('/backup',c.backup);r.get('/backup/:id',c.backupRead);r.get('/export',c.exportOwn);r.post('/privacy',authLimiter,c.privacy);
+r.post('/job',c.job);r.get('/health',c.health);r.post('/launch',c.launch);r.post('/search',c.search);
+export default r;

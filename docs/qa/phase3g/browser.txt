@@ -1,0 +1,3 @@
+PASS browser: real Copilot, memory, private document, lexical retrieval, reviewed three-step agent execution
+PASS browser: custom workflow, content version restore, real insights, provider availability, editable voice-to-Copilot handoff
+PASS browser: local simulated AI, all ten mobile tabs, no demo API requests, no uncaught JS errors

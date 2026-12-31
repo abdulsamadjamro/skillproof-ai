@@ -1,0 +1,33 @@
+appId: com.samadaisolutions.skillproofai
+productName: SkillProof AI
+copyright: Copyright © 2026 Samad AI Solutions
+
+directories:
+  output: dist-desktop
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - build/icon.ico
+  - build/icon.png
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: SkillProof-AI-Setup-${version}.exe
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: SkillProof AI
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  runAfterFinish: true

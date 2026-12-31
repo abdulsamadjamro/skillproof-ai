@@ -1,0 +1,11 @@
+PASS: GET /api/health & official contact details
+PASS: GET /api/contact/config & POST /api/contact/inquiries validation (400)
+PASS: GET /api/subscriptions/plans (PKR pricing + payment gateway disabled flag)
+PASS: Protected endpoints enforce 401 when unauthenticated
+PASS: Validation (400) and unknown route (404)
+PASS: Role-based access control (403 for student on admin route)
+PASS: bcrypt, JWT, Mongoose schema validation & safe JSON stripping
+PASS: Payment gateway status (disabled), 503 unconfigured guard & HMAC webhook verification
+PASS: All 5 AI service workflows verified in documented demo_fallback mode
+
+ALL HTTP, SECURITY, RBAC, SCHEMA & AI SERVICE CHECKS PASSED!

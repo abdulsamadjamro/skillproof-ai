@@ -1,0 +1,8 @@
+PASS Chromium landing desktop
+PASS Chromium demo dashboard + light theme
+PASS search, sidebar collapse and theme switch
+PASS company role switching and adaptive navigation
+PASS AI center + assistant panel
+PASS mobile landing no horizontal overflow
+PASS mobile navigation
+PASS no browser JS exceptions or API requests from public/demo screens

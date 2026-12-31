@@ -1,0 +1,1 @@
+Actual Chromium screenshots, captured using fictional fixture users. No real credentials or customer data. Demo and authenticated screenshots intentionally separate.

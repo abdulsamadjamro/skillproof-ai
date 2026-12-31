@@ -1,0 +1,4 @@
+PASS actual browser: real center, start, draft resume, focus mode, adaptive assessment completion, result and PDF
+PASS actual browser: new formal flow, admin queue, reviewer rubric, linked pending Passport evidence
+PASS actual browser: isolated mobile demo, no real API calls and no horizontal overflow
+PASS no browser JavaScript exceptions

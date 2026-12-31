@@ -1,0 +1,13 @@
+import {Router} from 'express';
+import multer from 'multer';
+import {protect} from '../middleware/auth.js';
+import * as c from '../controllers/connectController.js';
+const r=Router(),upload=multer({storage:multer.memoryStorage(),limits:{fileSize:1024*1024,files:1,fields:4}});
+r.use((req,res,next)=>{res.set('Cache-Control','no-store');next()});
+r.get('/portfolio/public/:token',c.publicPortfolio);
+r.use(protect);
+r.get('/workspace',c.workspace);r.get('/notifications',c.notifications);r.post('/notice',c.noticeAction);
+r.post('/preferences',c.preferences);r.post('/network',c.network);r.post('/thread',c.thread);r.get('/conversation/:id',c.conversation);r.post('/message',c.message);r.post('/post',c.post);r.post('/team',c.team);r.post('/event',c.event);
+r.get('/portfolio/preview',c.portfolioPreview);r.post('/portfolio',c.portfolio);r.post('/ticket',c.ticket);r.post('/attachment',upload.single('file'),c.attachment);r.get('/attachment/:id',c.download);
+r.post('/safety',c.safety);r.get('/export',c.exportData);r.post('/ai',c.ai);r.get('/staff',c.staff);r.post('/moderate',c.moderate);
+export default r;

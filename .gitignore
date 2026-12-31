@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-desktop/
+.env
+backend/.env
+backend/node_modules/
+*.log
+
+qa/node_modules/
+qa/bundles/
+
+qa/browser-results/

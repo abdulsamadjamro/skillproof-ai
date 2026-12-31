@@ -1,0 +1,3 @@
+PASS: guest blocked, authenticated identity restored, wrong-role access rejected
+PASS: real AI refuses simulated fallback when no provider is configured
+PASS: no paid activation before confirmation; wrong-role billing blocked; checkout/settlement disabled

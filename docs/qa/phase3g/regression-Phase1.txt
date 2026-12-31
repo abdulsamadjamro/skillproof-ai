@@ -1,0 +1,15 @@
+(node:19) [MONGOOSE] Warning: `collection` is a reserved schema pathname and may break some functionality. You are allowed to use it, but use at your own risk. To disable this warning pass `suppressReservedKeysWarning` as a schema option.
+(Use `node --trace-warnings ...` to show where the warning was created)
+GET /api/auth/me 401 8.500 ms - 74
+GET /api/auth/me 200 7.645 ms - 562
+GET /api/admin/overview 403 1.367 ms - 95
+GET /api/university/dashboard 403 2.583 ms - 95
+PASS: guest blocked, authenticated identity restored, wrong-role access rejected
+POST /api/ai/mentor/chat 503 1.156 ms - 114
+PASS: real AI refuses simulated fallback when no provider is configured
+POST /api/subscriptions/select-plan 200 7.080 ms - 1080
+POST /api/subscriptions/select-plan 403 0.752 ms - 77
+POST /api/payments/checkout 503 0.658 ms - 87
+POST /api/payments/webhook/safepay 401 0.556 ms - 54
+GET /api/payments/status 200 0.548 ms - 320
+PASS: no paid activation before confirmation; wrong-role billing blocked; checkout/settlement disabled

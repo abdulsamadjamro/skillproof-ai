@@ -1,0 +1,42 @@
+name: SkillProof Alpha quality
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+            qa/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm ci --prefix backend --ignore-scripts
+      - run: npm ci --prefix qa --ignore-scripts
+      - run: npm run build
+        env:
+          VITE_API_URL: /api
+      - run: node qa/run.cjs
+      - name: Disposable MongoDB integration checks
+        env:
+          NODE_ENV: test
+          JWT_SECRET: test-fixture-only-not-a-deployment-secret
+        run: |
+          for suite in verifyPassport verifyAssessment verifyCareer verifyLearning verifyConnect verifyOps verifyIntelligence verifyPlatform verifyPlatformPerformance; do
+            if [ "$suite" = verifyPassport ]; then node backend/tests/$suite.js --mongo; else node backend/tests/$suite.js; fi
+          done
+          node backend/tests/verifyUnitAndHttp.js
+      - name: Development environment preflight
+        env:
+          JWT_SECRET: test-fixture-only-not-a-deployment-secret
+          NODE_ENV: development
+        run: node backend/scripts/validateLaunch.js --target=development

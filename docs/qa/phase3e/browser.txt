@@ -1,0 +1,5 @@
+PASS actual browser: discovery, mutual consent, direct conversation, send and receipt
+PASS actual browser: team creation, task status, invitation and acceptance
+PASS actual browser: event scheduling, invitation, link access, integrated calendar and notifications
+PASS actual browser: support creation, staff reply, resolution and portfolio editing
+PASS mobile demo on all 11 Connect routes, zero API traffic, no uncaught JS exceptions

@@ -1,0 +1,13 @@
+import {Router} from 'express';
+import multer from 'multer';
+import {protect} from '../middleware/auth.js';
+import {authorizeRoles} from '../middleware/roles.js';
+import * as c from '../controllers/learningController.js';
+const r=Router(),student=authorizeRoles('student'),admin=authorizeRoles('admin'),org=authorizeRoles('company','university'),authors=authorizeRoles('student','admin');
+r.use((req,res,next)=>{res.set('Cache-Control','no-store');next()},protect);
+const upload=multer({storage:multer.memoryStorage(),limits:{fileSize:1024*1024,files:1,fields:2}});
+r.post('/extract-notes',student,upload.single('file'),c.extractNotes);
+r.get('/student',student,c.student);r.post('/action',student,c.action);r.post('/ai',student,c.ai);r.post('/mentor',student,c.mentor);r.post('/session',student,c.session);r.post('/community',student,c.community);r.post('/quality-report',student,c.qualityReport);
+r.get('/instructor',student,c.instructor);r.post('/content',authors,c.submitContent);r.get('/admin',admin,c.admin);r.post('/review',admin,c.review);
+r.get('/organization',org,c.organization);r.post('/referral',org,c.referral);
+export default r;

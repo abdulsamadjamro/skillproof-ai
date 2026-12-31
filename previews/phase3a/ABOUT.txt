@@ -1,0 +1,1 @@
+Actual Chromium screenshots from the Phase 3A tests, using fictional accounts and an isolated temporary database. Public sharing in the test was revoked; these images are previews, not verifiable live credentials.

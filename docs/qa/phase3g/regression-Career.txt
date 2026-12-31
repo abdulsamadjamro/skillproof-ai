@@ -1,0 +1,9 @@
+(node:13) [MONGOOSE] Warning: `collection` is a reserved schema pathname and may break some functionality. You are allowed to use it, but use at your own risk. To disable this warning pass `suppressReservedKeysWarning` as a schema option.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: Role guards, private-by-default consent, human organization approval before publishing, discovery and campus access
+PASS: Evidence-only verification, exact transparent matching, opt-in talent directory and no employer ranking/contact leakage, saved jobs and roadmap goals
+PASS: Explicit application consent, verified-only gate, deduplication, tenant ownership, valid human stages, interview response and scored post-interview feedback
+PASS: Campus invitation consent, tenant isolation, assignment submission with owned completed results and summary-only sharing, opt-out and application withdrawal redaction
+PASS: Safety report moderation, restrictions hide listings and block candidate access, appeal review flow
+PASS: Optional AI plan, consent, unavailable-provider fallback, validation and credit refund using local mock provider
+ALL PHASE 3C CAREER CHECKS PASSED (91 HTTP requests, disposable MongoDB, local mock AI provider)

@@ -1,0 +1,4 @@
+PASS actual browser: organization request and admin approval, employer listing, student match preferences, bookmarking, consent application, goals, applicant stage and interview invitation/acceptance
+PASS actual browser: university cohort creation, explicit invitation join, scoped student analytics, assignment creation, completed assessment summary and feedback
+PASS mobile demo role routes, independent local data and no real API traffic
+PASS no uncaught browser JavaScript exceptions

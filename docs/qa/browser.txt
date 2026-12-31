@@ -1,0 +1,7 @@
+PASS actual browser: student submits pending evidence to real MongoDB
+PASS actual browser: authorized admin review changes DB status
+PASS actual browser: share link and QR generated
+PASS actual browser: anonymous public view omits private evidence details and PDF generated
+PASS actual browser: share revocation invalidates public URL
+PASS mobile layout and isolated demo reviewer, no real API requests
+PASS no browser JavaScript exceptions

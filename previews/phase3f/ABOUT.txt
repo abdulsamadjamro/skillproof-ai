@@ -1,0 +1,1 @@
+Actual app screenshots captured using disposable local databases and fictional test accounts. Demo previews (if present) are explicitly synthetic. No production account or payment data is shown.

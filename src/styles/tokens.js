@@ -1,0 +1,31 @@
+export const DESIGN_TOKENS = {
+  colors: {
+    canvas: '#080B14',
+    secondary: '#0D1220',
+    card: '#111827',
+    elevated: '#182235',
+    border: 'rgba(148, 163, 184, 0.14)',
+    borderHover: 'rgba(148, 163, 184, 0.28)',
+    violet: '#8B5CF6',
+    blue: '#38BDF8',
+    emerald: '#10B981',
+    amber: '#F59E0B',
+    rose: '#F43F5E',
+    textPrimary: '#F8FAFC',
+    textSecondary: '#94A3B8',
+    textMuted: '#64748B',
+  },
+  chart: {
+    gridStroke: 'rgba(148, 163, 184, 0.08)',
+    axisTick: '#64748B',
+    seriesPrimary: '#8B5CF6',
+    seriesSecondary: '#38BDF8',
+    seriesTertiary: '#6366F1',
+    seriesSuccess: '#10B981',
+  },
+  motion: {
+    ease: [0.22, 1, 0.36, 1],
+    fast: 0.16,
+    normal: 0.24,
+  },
+};
