@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import {emailDeliveryConfigured, sendAccountEmail} from '../services/emailService.js';
 import {verifyFactor} from '../services/platformSecurity.js';
 import { User } from '../models/User.js';
 import { Subscription } from '../models/Subscription.js';
@@ -40,6 +41,9 @@ async function initializeDefaultSubscription(user) {
 
 export async function register(req, res, next) {
   try {
+    if (ENV.nodeEnv === 'production' && (process.env.PUBLIC_SIGNUP_ENABLED !== 'true' || !emailDeliveryConfigured())) {
+      return sendError(res, 503, 'Public registration is not yet enabled. Explore the demo sandbox while account setup is completed.');
+    }
     const { name, email, password, role = 'student', organizationName, universityId } = req.body;
     const existing = await User.findOne({ email });
     if (existing) {
@@ -86,6 +90,7 @@ export async function register(req, res, next) {
 
     await initializeDefaultSubscription(user);
     const token = await issueSession(user, req);
+    const sent = await sendAccountEmail({to:user.email,token:verificationToken,kind:'verify'});
 
     return sendSuccess(
       res,
@@ -94,7 +99,8 @@ export async function register(req, res, next) {
         token,
         user: user.toSafeJSON(),
         ...(ENV.nodeEnv !== 'production' ? { devVerificationToken: verificationToken } : {}),
-        emailDeliveryConfigured: false,
+        emailDeliveryConfigured: emailDeliveryConfigured(),
+        sent,
       },
       'Account registered successfully. Please verify your email.'
     );
@@ -211,13 +217,14 @@ export async function resendVerification(req, res, next) {
     user.emailVerificationTokenHash = hashToken(token);
     user.emailVerificationExpires = new Date(Date.now() + 24 * 60 * 60 * 1000);
     await user.save();
+    const sent = await sendAccountEmail({to:user.email,token,kind:'verify'});
 
     return sendSuccess(
       res,
       200,
       {
-        sent: false,
-        emailDeliveryConfigured: false,
+        sent,
+        emailDeliveryConfigured: emailDeliveryConfigured(),
         ...(ENV.nodeEnv !== 'production' ? { devVerificationToken: token } : {}),
       },
       'Verification token regenerated.'
@@ -235,7 +242,7 @@ export async function forgotPassword(req, res, next) {
       return sendSuccess(
         res,
         200,
-        { dispatched: false, emailDeliveryConfigured: false },
+        { emailDeliveryConfigured: emailDeliveryConfigured() },
         'If an account exists for that email, a reset token has been generated.'
       );
     }
@@ -244,12 +251,13 @@ export async function forgotPassword(req, res, next) {
     user.passwordResetTokenHash = hashToken(resetToken);
     user.passwordResetExpires = new Date(Date.now() + 60 * 60 * 1000);
     await user.save();
+    await sendAccountEmail({to:user.email,token:resetToken,kind:'reset'});
 
     return sendSuccess(
       res,
       200,
       {
-        dispatched: false, emailDeliveryConfigured: false,
+        emailDeliveryConfigured: emailDeliveryConfigured(),
         ...(ENV.nodeEnv !== 'production' ? { devResetToken: resetToken } : {}),
       },
       'Password reset instructions generated.'

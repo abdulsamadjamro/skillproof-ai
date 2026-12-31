@@ -1,5 +1,5 @@
 const TOKEN_KEY='skillproof_workspace_session_v2';
-const base = (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '/api' : 'http://localhost:5000/api')).replace(/\/$/, '');
+const base = (import.meta.env.VITE_API_URL || (window.location.protocol === 'file:' ? 'http://localhost:5000/api' : '/api')).replace(/\/$/, '');
 export function getSessionToken() { try { return sessionStorage.getItem(TOKEN_KEY); } catch { return null; } }
 export function setSessionToken(token) { try { if(token) sessionStorage.setItem(TOKEN_KEY,token); else sessionStorage.removeItem(TOKEN_KEY); } catch {} }
 export async function request(path, options={}) {

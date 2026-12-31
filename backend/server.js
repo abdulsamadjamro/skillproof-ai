@@ -32,6 +32,8 @@ import { getPaymentGatewayStatus } from './services/paymentService.js';
 
 export function createApp() {
   const app = express();
+  // Vercel terminates TLS at its trusted proxy. Do not trust arbitrary forwarded chains.
+  if (process.env.VERCEL === '1') app.set('trust proxy', 1);
 
   app.use(helmet());
   app.use(

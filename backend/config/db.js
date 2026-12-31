@@ -10,6 +10,8 @@ export async function connectDB() {
   if (ENV.mongoUri) {
     await mongoose.connect(ENV.mongoUri, {
       serverSelectionTimeoutMS: 10000,
+      ...(ENV.mongoDbName ? {dbName:ENV.mongoDbName} : {}),
+      ...(process.env.VERCEL === '1' ? {maxPoolSize:5,minPoolSize:0,maxIdleTimeMS:30000} : {}),
     });
     dbMode = 'mongodb_atlas_or_uri';
     return { mode: dbMode, uri: '(configured via MONGO_URI)' };
@@ -36,6 +38,8 @@ export async function disconnectDB() {
     memoryServer = null;
   }
 }
+
+export function isDbConnected() { return mongoose.connection.readyState === 1; }
 
 export function getDbMode() {
   return dbMode;
