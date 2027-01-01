@@ -1,0 +1,43 @@
+{
+  "name": "skillproof-ai-desktop",
+  "productName": "SkillProof AI",
+  "version": "2.0.0-alpha.10",
+  "description": "SkillProof AI online desktop application",
+  "author": "Samad AI Solutions",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "41.7.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.samadaisolutions.skillproofai",
+    "directories": {
+      "output": "out"
+    },
+    "files": [
+      "main.cjs",
+      "offline.html",
+      "package.json",
+      "icon.ico"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico",
+      "artifactName": "SkillProof-AI-Setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico"
+    }
+  }
+}
